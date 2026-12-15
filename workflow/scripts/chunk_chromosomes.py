@@ -142,8 +142,8 @@ min_rate, max_rate = hapmap.mean_rate * \
 hapmap = RateMap(position=hapmap.position, rate=np.clip(hapmap.rate, min_rate, max_rate))
 logfile.write(f"{tag()} Clipped recombination map to [{min_rate}, {max_rate}]\n")
 if snakemake.params.recombination_map_center:
-    assert recombination_rate > 0, "Recombination rate must be positive"
-    recombination_scaling_factor = recombination_rate / hapmap.mean_rate
+    assert snakemake.params.mutation_rate > 0, "Mutation rate must be positive"
+    recombination_scaling_factor = (snakemake.params.mutation_rate / hapmap.mean_rate)    
     hapmap = RateMap(position=hapmap.position, rate=recombination_scaling_factor * hapmap.rate)
     logfile.write(
         f"{tag()} Scaled recombination map by factor {recombination_scaling_factor} to "
